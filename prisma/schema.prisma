@@ -1,0 +1,96 @@
+// Prisma schema for KipzPrinting OMS
+// Configured for Neon PostgreSQL (serverless-ready for Vercel)
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  PRODUKSI
+}
+
+enum OrderStatus {
+  PENDING
+  PROSES_CETAK
+  DALAM_PENGIRIMAN
+  SELESAI
+}
+
+enum CashflowType {
+  INCOME
+  EXPENSE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Client {
+  id        String   @id @default(cuid())
+  name      String
+  whatsapp  String?
+  company   String
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("clients")
+}
+
+model Vendor {
+  id        String   @id @default(cuid())
+  name      String
+  specialty String
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("vendors")
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique
+  clientId    String
+  client      Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  vendorId    String
+  vendor      Vendor      @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  product     String      @default("Percetakan")
+  spec        String
+  qty         Int
+  price       Float
+  vendorCost  Float?      @default(0)
+  fileUrl     String?
+  resiNumber  String?
+  status      OrderStatus @default(PENDING)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@map("orders")
+}
+
+model Cashflow {
+  id          String       @id @default(cuid())
+  type        CashflowType
+  amount      Float
+  description String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@map("cashflows")
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.ts": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.ts" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/produksi", "destination": "/produksi.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/orders", "destination": "/index.html" },
+    { "source": "/client", "destination": "/index.html" },
+    { "source": "/vendor", "destination": "/index.html" },
+    { "source": "/pengiriman", "destination": "/index.html" },
+    { "source": "/laporan", "destination": "/index.html" },
+    { "source": "/katalog-produk", "destination": "/index.html" },
+    { "source": "/arus-kas", "destination": "/index.html" }
+  ]
+}

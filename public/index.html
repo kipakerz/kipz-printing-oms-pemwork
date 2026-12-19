@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Management | KipzPrinting OMS</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Menu Utama">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">K</div>
+        <div>
+          <p class="brand-title">KipzPrinting</p>
+          <p class="brand-sub">Order Management System</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi Dashboard">
+        <span class="nav-section-label">Operasional</span>
+        <a href="/" class="nav-link js-nav-link" data-route="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg>
+          Orders
+        </a>
+        <a href="/client" class="nav-link js-nav-link" data-route="client">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Client
+        </a>
+        <a href="/vendor" class="nav-link js-nav-link" data-route="vendor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2Z"/></svg>
+          Vendor
+        </a>
+        <a href="/pengiriman" class="nav-link js-nav-link" data-route="pengiriman">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          Pengiriman
+        </a>
+
+        <span class="nav-section-label">Keuangan &amp; Katalog</span>
+        <a href="/laporan" class="nav-link js-nav-link" data-route="laporan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          Laporan
+        </a>
+        <a href="/katalog-produk" class="nav-link js-nav-link" data-route="katalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Katalog Produk
+        </a>
+        <a href="/arus-kas" class="nav-link js-nav-link" data-route="arus-kas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          Arus Kas
+        </a>
+
+        <span class="nav-section-label">Workshop</span>
+        <a href="/produksi" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Produksi
+          <span class="nav-hint">Mobile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="db-status-pill" class="db-pill" title="Status koneksi database">
+          <span id="db-status-dot" class="db-dot"></span>
+          <span id="db-status-text">Memeriksa DB...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="app-main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" type="button" class="menu-toggle" aria-label="Buka menu navigasi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="mobile-brand">
+            <span class="brand-mark brand-mark--blue" style="width:32px;height:32px;font-size:15px;" aria-hidden="true">K</span>
+            <span>Kipz<span style="color: var(--brand); font-weight: 600;">Printing</span></span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-chip">
+            <span id="top-user-initials" class="avatar">AD</span>
+            <span class="user-meta">
+              <span id="top-user-name" class="user-name">Admin Kipz</span>
+              <span id="top-user-role" class="user-role">ADMIN</span>
+            </span>
+          </div>
+          <button id="btn-logout" type="button" class="btn btn--danger btn--sm">Keluar</button>
+        </div>
+      </header>
+
+      <main id="app-view" class="main-content" aria-live="polite">
+        <div class="state-box">
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="state-box__title">Memuat dashboard KipzPrinting...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Tambah Order Baru
+       ====================================================================== -->
+  <div id="modal-create-order" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="order-modal-title" class="modal-title">Buat Order Cetak Baru</h3>
+          <p class="modal-desc">Pilih client dan mitra vendor, lalu masukkan rincian spesifikasi cetak.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <form id="form-create-order" class="form-grid">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="ord-client">Client</label>
+            <select id="ord-client" name="clientId" class="select" required>
+              <option value="">Memuat client...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ord-vendor">Vendor Mitra</label>
+            <select id="ord-vendor" name="vendorId" class="select" required>
+              <option value="">Memuat vendor...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="ord-product">Nama Produk</label>
+            <input id="ord-product" name="product" type="text" class="input" placeholder="Contoh: Brosur A5" required />
+          </div>
+          <div class="field">
+            <label for="ord-qty">Kuantitas (pcs)</label>
+            <input id="ord-qty" name="qty" type="number" min="1" class="input" placeholder="1000" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ord-spec">Spesifikasi Teknis</label>
+          <input id="ord-spec" name="spec" type="text" class="input" placeholder="Art Paper 150gsm · 2 sisi · Laminasi doff" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="ord-price">Harga Jual ke Client (Rp)</label>
+            <input id="ord-price" name="price" type="number" min="0" class="input" placeholder="1850000" required />
+          </div>
+          <div class="field">
+            <label for="ord-vendor-cost">Biaya Modal Vendor (Rp)</label>
+            <input id="ord-vendor-cost" name="vendorCost" type="number" min="0" class="input" placeholder="1100000" />
+            <p class="field-hint">Disembunyikan dari Invoice client.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ord-file-url">URL File Desain (Opsional, untuk QR SPK)</label>
+          <input id="ord-file-url" name="fileUrl" type="url" class="input" placeholder="https://drive.google.com/..." />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn--outline" data-close-modal>Batal</button>
+          <button id="btn-submit-order" type="submit" class="btn btn--primary">Simpan Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Preview QR Desain & Dokumen PDF
+       ====================================================================== -->
+  <div id="modal-qr" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="qr-modal-title" class="modal-title">QR Code File Desain</h3>
+          <p id="qr-modal-desc" class="modal-desc">Scan untuk membuka file cetak order.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <div class="qr-stage">
+        <div class="qr-frame">
+          <img id="qr-preview-img" src="" alt="QR Code File Desain" width="200" height="200" />
+        </div>
+        <div>
+          <p id="qr-product-text" class="cell-primary"></p>
+          <p id="qr-vendor-text" class="cell-sub"></p>
+          <a id="qr-file-link" href="#" target="_blank" rel="noreferrer" class="cell-sub" style="display:inline-block;margin-top:6px;color:var(--brand);font-weight:600;">
+            Buka File URL Langsung
+          </a>
+        </div>
+        <div style="display:flex;gap:8px;width:100%;margin-top:6px;">
+          <a id="qr-spk-btn" href="#" target="_blank" rel="noreferrer" class="btn btn--outline" style="flex:1;">Lihat SPK PDF</a>
+          <a id="qr-inv-btn" href="#" target="_blank" rel="noreferrer" class="btn btn--primary" style="flex:1;">Lihat Invoice PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Tambah Client
+       ====================================================================== -->
+  <div id="modal-create-client" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="client-modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="client-modal-title" class="modal-title">Tambah Client Baru</h3>
+          <p class="modal-desc">Masukkan nama pelanggan, perusahaan, dan nomor WhatsApp aktif.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <form id="form-create-client" class="form-grid">
+        <div class="field">
+          <label for="cl-name">Nama Client / PIC</label>
+          <input id="cl-name" type="text" class="input" placeholder="Contoh: Rina Kartika" required />
+        </div>
+        <div class="field">
+          <label for="cl-company">Nama Perusahaan / Bisnis</label>
+          <input id="cl-company" type="text" class="input" placeholder="Contoh: Kopi Senja, CV Maju Jaya" required />
+        </div>
+        <div class="field">
+          <label for="cl-wa">Nomor WhatsApp (Notifikasi Progres Cetak)</label>
+          <input id="cl-wa" type="tel" class="input mono" placeholder="081234567890" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--outline" data-close-modal>Batal</button>
+          <button id="btn-submit-client" type="submit" class="btn btn--primary">Simpan Client</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Tambah Vendor
+       ====================================================================== -->
+  <div id="modal-create-vendor" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="vendor-modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="vendor-modal-title" class="modal-title">Tambah Vendor Mitra</h3>
+          <p class="modal-desc">Daftarkan workshop percetakan atau spesialis finishing baru.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <form id="form-create-vendor" class="form-grid">
+        <div class="field">
+          <label for="vd-name">Nama Vendor / Percetakan</label>
+          <input id="vd-name" type="text" class="input" placeholder="Contoh: Sinar Offset, MegaPrint" required />
+        </div>
+        <div class="field">
+          <label for="vd-specialty">Keahlian / Spesialisasi Produk</label>
+          <input id="vd-specialty" type="text" class="input" placeholder="Contoh: Offset Brosur, Banner Outdoor" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--outline" data-close-modal>Batal</button>
+          <button id="btn-submit-vendor" type="submit" class="btn btn--primary">Simpan Vendor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Tambah Transaksi Arus Kas
+       ====================================================================== -->
+  <div id="modal-create-cashflow" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cf-modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="cf-modal-title" class="modal-title">Catat Transaksi Arus Kas</h3>
+          <p class="modal-desc">Tambahkan pemasukan pembayaran order atau pengeluaran operasional.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <form id="form-create-cashflow" class="form-grid">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="cf-type">Jenis Transaksi</label>
+            <select id="cf-type" class="select" required>
+              <option value="INCOME">Kas Masuk (Pemasukan)</option>
+              <option value="EXPENSE">Kas Keluar (Pengeluaran)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-amount">Nominal (Rp)</label>
+            <input id="cf-amount" type="number" min="1" class="input" placeholder="500000" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-desc">Keterangan</label>
+          <input id="cf-desc" type="text" class="input" placeholder="Contoh: Pelunasan KP-2611-001 · Kopi Senja" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--outline" data-close-modal>Batal</button>
+          <button id="btn-submit-cf" type="submit" class="btn btn--primary">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Input Resi dari Admin
+       ====================================================================== -->
+  <div id="modal-admin-resi" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-resi-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="admin-resi-title" class="modal-title">Input Nomor Resi Pengiriman</h3>
+          <p class="modal-desc">Status order akan berubah ke Dalam Pengiriman dan notifikasi WA terkirim ke client.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">&times;</button>
+      </div>
+      <form id="form-admin-resi" class="form-grid">
+        <input type="hidden" id="admin-resi-order-id" />
+        <div class="field">
+          <label for="admin-resi-input">Nomor Resi Ekspedisi</label>
+          <input id="admin-resi-input" type="text" class="input mono" placeholder="Contoh: JNE-88291039" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--outline" data-close-modal>Batal</button>
+          <button id="btn-submit-admin-resi" type="submit" class="btn btn--shipping">Simpan Resi &amp; Kirim</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/vendor/jquery.min.js" defer></script>
+  <script src="/js/utils.js" defer></script>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

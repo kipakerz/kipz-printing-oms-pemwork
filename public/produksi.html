@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antrian Produksi | KipzPrinting OMS</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="produksi-topbar">
+    <div class="produksi-topbar__inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div class="brand-mark brand-mark--blue" aria-hidden="true">K</div>
+        <div>
+          <p style="font-size: 16px; font-weight: 800; line-height: 1.15;">
+            Kipz<span style="color: var(--brand); font-weight: 600;">Produksi</span>
+          </p>
+          <p class="cell-sub" style="margin-top: 0;">Panel Kepala Produksi</p>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Produksi" style="display: flex; align-items: center; gap: 8px;">
+        <a id="back-to-admin" href="/" class="btn btn--outline btn--sm hidden">Dashboard Admin</a>
+        <div class="user-chip">
+          <span id="prod-user-initials" class="avatar">KP</span>
+          <span class="user-meta">
+            <span id="prod-user-name" class="user-name">Kepala Produksi</span>
+            <span id="prod-user-role" class="user-role">PRODUKSI</span>
+          </span>
+        </div>
+        <button id="prod-logout-btn" type="button" class="btn btn--danger btn--sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="produksi-main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Antrian Produksi &amp; Cetak</h1>
+        <p class="page-subtitle">Pantau antrian cetak, perbarui progres produksi, dan kirim resi otomatis ke WhatsApp client.</p>
+      </div>
+      <div class="page-actions">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <label for="prod-search" class="sr-only">Cari order produksi</label>
+          <input id="prod-search" type="search" class="input input--search" placeholder="Cari order, produk, vendor..." />
+        </div>
+        <button id="prod-refresh-btn" type="button" class="btn btn--outline btn--pill">Segarkan</button>
+      </div>
+    </div>
+
+    <div id="prod-tabs" class="tabs-row" style="margin-bottom: 18px;" role="tablist" aria-label="Filter status produksi">
+      <button type="button" class="tab-btn is-active" data-tab="active">Antrian Aktif (<span id="count-active">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="PENDING">Pending (<span id="count-pending">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="PROSES_CETAK">Proses Cetak (<span id="count-progress">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="DALAM_PENGIRIMAN">Pengiriman (<span id="count-shipping">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="SELESAI">Selesai (<span id="count-done">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="ALL">Semua (<span id="count-all">0</span>)</button>
+    </div>
+
+    <section class="panel" aria-labelledby="prod-panel-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="prod-panel-heading" class="panel-title">Daftar Antrian Produksi</h2>
+          <p id="prod-panel-sub" class="panel-sub">Memuat data antrian...</p>
+        </div>
+      </div>
+
+      <div id="prod-list-container">
+        <div class="state-box">
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="state-box__title">Memuat antrian produksi...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Input Resi -->
+  <div id="modal-resi" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resi-modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="resi-modal-title" class="modal-title">Input Nomor Resi Pengiriman</h3>
+          <p id="resi-modal-desc" class="modal-desc">Masukkan nomor resi ekspedisi. Notifikasi WhatsApp otomatis akan dikirim ke client.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <form id="resi-form" class="form-grid">
+        <input type="hidden" id="resi-order-id" />
+        <div class="field">
+          <label for="resi-input">Nomor Resi / No. Tracking</label>
+          <input
+            id="resi-input"
+            type="text"
+            class="input mono"
+            placeholder="Contoh: JNE-88291039 atau SICEPAT-0019283"
+            required
+          />
+          <p class="field-hint">Format pesan WhatsApp: "Pesanan Anda sedang dikirim. Resi: [Nomor Resi]."</p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn--outline" data-close-modal>Batal</button>
+          <button id="resi-submit-btn" type="submit" class="btn btn--shipping">Kirim &amp; Update Status</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal QR File Desain -->
+  <div id="modal-prod-qr" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="prod-qr-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="prod-qr-title" class="modal-title">QR Code File Desain</h3>
+          <p id="prod-qr-desc" class="modal-desc">Scan untuk membuka file artwork siap cetak.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup modal">&times;</button>
+      </div>
+      <div class="qr-stage">
+        <div class="qr-frame">
+          <img id="prod-qr-img" src="" alt="QR Code File Desain" width="200" height="200" />
+        </div>
+        <p id="prod-qr-meta" class="cell-primary"></p>
+        <a id="prod-qr-link" href="#" target="_blank" rel="noreferrer" class="btn btn--outline btn--sm">Buka Link File</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/jquery.min.js" defer></script>
+  <script src="/js/utils.js" defer></script>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/produksi.js" defer></script>
+</body>
+</html>

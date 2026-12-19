@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk | KipzPrinting OMS</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card" aria-labelledby="login-heading">
+      <div class="login-brand">
+        <div class="brand-mark brand-mark--blue" aria-hidden="true">K</div>
+        <div>
+          <h1 id="login-heading" style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em;">
+            Kipz<span style="color: var(--brand); font-weight: 600;">Printing</span>
+          </h1>
+          <p class="cell-sub">Order Management System</p>
+        </div>
+      </div>
+
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px;">
+        Masuk menggunakan akun Admin atau Kepala Produksi untuk mengelola antrian cetak dan order.
+      </p>
+
+      <div id="login-error" class="login-error hidden" role="alert"></div>
+
+      <form id="login-form" class="form-grid" novalidate>
+        <div class="field">
+          <label for="login-email">Email Akun</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            class="input"
+            placeholder="admin@kipzprinting.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            class="input"
+            placeholder="Masukkan password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button id="login-submit" type="submit" class="btn btn--primary" style="width: 100%; min-height: 44px;">
+          Masuk ke Sistem
+        </button>
+      </form>
+
+      <div class="demo-box">
+        <p class="demo-box__label">Akses Cepat Akun Demo</p>
+        <div class="demo-grid">
+          <button
+            type="button"
+            class="btn btn--outline btn--sm js-quick-fill"
+            data-email="admin@kipzprinting.com"
+            data-pass="admin123"
+          >
+            Isi Akun Admin
+          </button>
+          <button
+            type="button"
+            class="btn btn--outline btn--sm js-quick-fill"
+            data-email="produksi@kipzprinting.com"
+            data-pass="produksi123"
+          >
+            Isi Akun Produksi
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/jquery.min.js" defer></script>
+  <script src="/js/utils.js" defer></script>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/login.js" defer></script>
+</body>
+</html>
